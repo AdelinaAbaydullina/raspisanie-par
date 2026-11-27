@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ lesson.subject }}
+{% endblock %}
+
+{% block content %}
+
+<h2>{{ lesson.subject }}</h2>
+
+<p>
+    <b>День:</b> {{ lesson.day }}
+</p>
+
+<p>
+    <b>Время:</b> {{ lesson.time }}
+</p>
+
+<p>
+    <b>Преподаватель:</b> {{ lesson.teacher }}
+</p>
+
+<p>
+    <a href="{{ url_for('edit_lesson', lesson_id=lesson.id) }}">
+        Редактировать
+    </a>
+</p>
+
+<form
+    method="POST"
+    action="{{ url_for('delete_lesson', lesson_id=lesson.id) }}"
+>
+
+    <button
+        type="submit"
+        onclick="return confirm('Удалить занятие?')"
+    >
+        Удалить занятие
+    </button>
+
+</form>
+
+<p>
+    <a href="{{ url_for('index') }}">
+        Назад к расписанию
+    </a>
+</p>
+
+{% endblock %}

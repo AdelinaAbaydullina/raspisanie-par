@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Моё расписание{% endblock %}</title>
+</head>
+<body>
+
+    <header>
+        <h1>Моё расписание пар</h1>
+
+        <nav>
+            {% if session.get("user_id") %}
+
+                <a href="{{ url_for('index') }}">Главная</a>
+                |
+                <a href="{{ url_for('add_lesson') }}">Добавить занятие</a>
+                |
+                Пользователь: {{ session.get("username") }}
+                |
+                <a href="{{ url_for('logout') }}">Выйти</a>
+
+            {% else %}
+
+                <a href="{{ url_for('login') }}">Войти</a>
+                |
+                <a href="{{ url_for('register') }}">Регистрация</a>
+
+            {% endif %}
+        </nav>
+    </header>
+
+    <hr>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+</body>
+</html>

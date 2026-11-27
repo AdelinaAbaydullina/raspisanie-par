@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}
+Моё расписание
+{% endblock %}
+
+{% block content %}
+
+<h2>Моё расписание занятий</h2>
+
+<form method="GET" action="{{ url_for('index') }}">
+
+    <input
+        type="text"
+        name="search"
+        placeholder="Поиск по названию предмета"
+        value="{{ search }}"
+    >
+
+    <button type="submit">Найти</button>
+
+    <a href="{{ url_for('index') }}">Сбросить</a>
+
+</form>
+
+{% for day in days %}
+
+    <h2>{{ day }}</h2>
+
+    {% set day_lessons = lessons | selectattr("day", "equalto", day) | list %}
+
+    {% if day_lessons %}
+
+        {% for lesson in day_lessons %}
+
+            <div>
+
+                <h3>{{ lesson.subject }}</h3>
+
+                <p>Время: {{ lesson.time }}</p>
+
+                <p>Преподаватель: {{ lesson.teacher }}</p>
+
+                <a href="{{ url_for('detail', lesson_id=lesson.id) }}">
+                    Подробнее
+                </a>
+
+            </div>
+
+            <hr>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>Занятий нет.</p>
+
+    {% endif %}
+
+{% endfor %}
+
+{% if not lessons %}
+
+    <p>По вашему запросу ничего не найдено.</p>
+
+{% endif %}
+
+{% endblock %}

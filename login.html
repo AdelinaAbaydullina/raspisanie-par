@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}
+Вход
+{% endblock %}
+
+{% block content %}
+
+<h2>Вход в аккаунт</h2>
+
+<form method="POST">
+
+    <p>
+        Имя пользователя:
+
+
+        <input
+            type="text"
+            name="username"
+            value="{{ username }}"
+            required
+        >
+    </p>
+
+    <p>
+        Пароль:
+
+
+        <input
+            type="password"
+            name="password"
+            required
+        >
+    </p>
+
+    <button type="submit">Войти</button>
+
+</form>
+
+<p>
+    Нет аккаунта?
+    <a href="{{ url_for('register') }}">Зарегистрироваться</a>
+</p>
+
+{% endblock %}
